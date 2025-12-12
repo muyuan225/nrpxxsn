@@ -1,0 +1,6 @@
+epicsEnvSet("IOC","iocnrpxxsn")
+epicsEnvSet("TOP","/nsls2/users/mwang10/src/nrpxxsn")
+epicsEnvSet("EPICS_BASE","/usr/lib/epics")
+epicsEnvSet("ASYN","/usr/lib/epics")
+epicsEnvSet("CALC","/usr/lib/epics")
+epicsEnvSet("SNCSEQ","/usr/lib/epics")
