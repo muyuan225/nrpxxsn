@@ -12,18 +12,13 @@ dbLoadDatabase "dbd/nrpxxsn.dbd"
 nrpxxsn_registerRecordDeviceDriver pdbbase
 
 ## Load record instances
-dbLoadTemplate "db/user.substitutions"
-dbLoadRecords "db/nrpxxsnVersion.db", "user=mwang10"
-dbLoadRecords "db/dbSubExample.db", "user=mwang10"
-
-#- Set this to see messages from mySub
-#var mySubDebug 1
-
-#- Run this to trace the stages of iocInit
-#traceIocInit
+epicsEnvSet("STREAM_PROTOCOL_PATH", ".:../db")
+drvAsynIPPortConfigure ("", ":")
+dbLoadRecords "db/nrpxxsn_config.db", "P=", "R="
+dbLoadRecords "db/nrpxxsn_measure.db",  "P=", "R="
 
 cd "${TOP}/iocBoot/${IOC}"
 iocInit
 
 ## Start any sequence programs
-#seq sncExample, "user=mwang10"
+#seq sncProcess, "P=", "R="
